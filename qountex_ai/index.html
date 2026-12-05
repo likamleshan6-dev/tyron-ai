@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0d12">
+  <meta name="description" content="Qountex AI — your assistant for sports, technology, fashion, agriculture, education and more.">
+  <title>Qountex AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-row">
+        <div class="brand-mark">Q</div>
+        <span class="brand-name">Qountex</span>
+        <button class="icon-btn sidebar-close" id="closeSidebar" aria-label="Close menu">×</button>
+      </div>
+      <button class="new-chat-btn" id="newChatBtn"><span>＋</span> New chat</button>
+      <nav class="nav-section">
+        <p class="nav-caption">Explore</p>
+        <button class="nav-item active" data-area="general"><span>✦</span> Qountex AI</button>
+        <button class="nav-item" data-area="sports"><span>⚽</span> Sports</button>
+        <button class="nav-item" data-area="technology"><span>⌘</span> Technology</button>
+        <button class="nav-item" data-area="fashion"><span>◇</span> Fashion</button>
+        <button class="nav-item" data-area="agriculture"><span>♧</span> Agriculture</button>
+        <button class="nav-item" data-area="education"><span>▤</span> Education</button>
+      </nav>
+      <div class="history-section">
+        <p class="nav-caption">Recent chats</p>
+        <div id="chatHistory" class="chat-history"></div>
+      </div>
+      <div class="sidebar-footer">
+        <div class="user-card">
+          <div class="avatar" id="userAvatar">Q</div>
+          <div class="user-meta"><strong id="userLabel">Guest</strong><small id="userStatus">Sign in to save chats</small></div>
+          <button class="icon-btn" id="accountBtn" title="Account">⚙</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-panel">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="openSidebar" aria-label="Open menu">☰</button>
+        <div class="topbar-title"><span id="activeAreaName">Qountex AI</span><span class="model-pill">AI ASSISTANT</span></div>
+        <button class="account-top" id="topAccountBtn">Sign in</button>
+      </header>
+      <main class="main-content">
+        <section class="welcome" id="welcome">
+          <div class="welcome-orb"><span>✦</span></div>
+          <p class="eyebrow">YOUR ALL-IN-ONE AI</p>
+          <h1>What can I help you <span>explore?</span></h1>
+          <p class="welcome-sub">Ask, learn, plan, create. Qountex is ready to help you move from curiosity to action.</p>
+          <div class="topic-grid">
+            <button class="topic-card" data-prompt="Explain the latest important developments in sports and help me understand the game."><span class="topic-icon sports">⚽</span><span><strong>Sports</strong><small>Games, rules, analysis & training</small></span><span class="card-arrow">↗</span></button>
+            <button class="topic-card" data-prompt="Explain a technology topic in simple terms and give practical examples."><span class="topic-icon tech">⌘</span><span><strong>Technology</strong><small>AI, coding, devices & innovation</small></span><span class="card-arrow">↗</span></button>
+            <button class="topic-card" data-prompt="Help me explore fashion trends, outfit ideas, style and clothing combinations."><span class="topic-icon fashion">◇</span><span><strong>Fashion</strong><small>Style, trends & outfit inspiration</small></span><span class="card-arrow">↗</span></button>
+            <button class="topic-card" data-prompt="Give me practical agriculture advice for a small farm, including crop and soil considerations."><span class="topic-icon agri">♧</span><span><strong>Agriculture</strong><small>Crops, livestock & farm solutions</small></span><span class="card-arrow">↗</span></button>
+            <button class="topic-card" data-prompt="Help me learn a subject with a clear lesson, examples and practice questions."><span class="topic-icon edu">▤</span><span><strong>Education</strong><small>Study help, lessons & revision</small></span><span class="card-arrow">↗</span></button>
+            <button class="topic-card" data-prompt="Help me brainstorm a useful project or business idea and create a step-by-step plan."><span class="topic-icon ideas">✧</span><span><strong>Ideas & projects</strong><small>Plan, write, brainstorm & build</small></span><span class="card-arrow">↗</span></button>
+          </div>
+        </section>
+
+        <section class="conversation" id="conversation" hidden>
+          <div id="messages" class="messages"></div>
+        </section>
+      </main>
+
+      <footer class="composer-wrap">
+        <div class="composer">
+          <div class="composer-tools">
+            <select id="areaSelect" aria-label="Choose subject">
+              <option value="general">Qountex AI</option>
+              <option value="sports">Sports</option>
+              <option value="technology">Technology</option>
+              <option value="fashion">Fashion</option>
+              <option value="agriculture">Agriculture</option>
+              <option value="education">Education</option>
+            </select>
+            <span class="composer-hint">Subject focus</span>
+          </div>
+          <textarea id="promptInput" rows="1" placeholder="Message Qountex..." aria-label="Message Qountex"></textarea>
+          <div class="composer-bottom">
+            <span class="composer-note">Qountex can make mistakes. Check important information.</span>
+            <button id="sendBtn" class="send-btn" aria-label="Send message">↑</button>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <div class="mobile-scrim" id="scrim"></div>
+
+  <!-- Account dialog -->
+  <dialog id="accountDialog" class="account-dialog">
+    <div class="dialog-head"><div><h2>Your Qountex account</h2><p>Create an account or sign in to save your conversations.</p></div><button class="icon-btn" id="closeDialog">×</button></div>
+    <div id="authView">
+      <div class="auth-tabs"><button id="loginTab" class="selected">Sign in</button><button id="signupTab">Create account</button></div>
+      <form id="authForm">
+        <label>Email address<input id="emailInput" type="email" placeholder="you@example.com" required autocomplete="email"></label>
+        <label>Password<input id="passwordInput" type="password" placeholder="At least 6 characters" minlength="6" required autocomplete="current-password"></label>
+        <button class="primary-btn" id="authSubmit" type="submit">Sign in</button>
+        <p class="auth-message" id="authMessage"></p>
+      </form>
+      <p class="auth-foot">Account sign-up is securely handled by Supabase. Configure the project keys before using authentication.</p>
+    </div>
+    <div id="signedInView" hidden><p id="signedInEmail"></p><button class="primary-btn danger-btn" id="signOutBtn">Sign out</button></div>
+  </dialog>
+  <script src="script.js"></script>
+</body>
+</html>
